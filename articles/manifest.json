@@ -2984,5 +2984,21 @@
     "image": "bas_efficiency.png",
     "file": "2026-12-04-1-en.html",
     "lang": "en"
+  },
+  {
+    "title": "Бази даних та їх інтеграція: як перетворити хаос на прибуток для вашого бізнесу",
+    "date": "2026-12-05",
+    "summary": "Дізнайтеся, як ефективне управління даними та їх інтеграція з платформами BAS, Telegram-ботами та аналітичними дашбордами допомагають керівникам і логістам приймати швидкі рішення, скорочувати витрати й масштабувати компанію.",
+    "image": "bas_efficiency.png",
+    "file": "2026-12-05-1-ua.html",
+    "lang": "ua"
+  },
+  {
+    "title": "Data Management and Integration: Driving Business Efficiency and Rapid Decision-Making",
+    "date": "2026-12-05",
+    "summary": "Discover how modern database integration and real-time analytics dashboards empower executives and logistics managers. Learn how leveraging automated messenger bots and enterprise systems like BAS transforms operations and accelerates strategic decision-making.",
+    "image": "bas_efficiency.png",
+    "file": "2026-12-05-1-en.html",
+    "lang": "en"
   }
 ]
