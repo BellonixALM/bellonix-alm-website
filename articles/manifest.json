@@ -3000,5 +3000,21 @@
     "image": "bas_efficiency.png",
     "file": "2026-12-05-1-en.html",
     "lang": "en"
+  },
+  {
+    "title": "Бази даних та їх інтеграція: як перетворити хаос на прибуток та приймати рішення за секунди",
+    "date": "2026-12-07",
+    "summary": "Дізнайтеся, як централізована база даних та її інтеграція з корпоративними системами, такими як BAS, ботами у Telegram і Viber та аналітичними дашбордами, допомагають бізнесу та логістам економити час, уникати помилок і зростати в рази.",
+    "image": "bas_efficiency.png",
+    "file": "2026-12-07-1-ua.html",
+    "lang": "ua"
+  },
+  {
+    "title": "Data Management and Integration: Driving Business Efficiency and Rapid Decision-Making",
+    "date": "2026-12-07",
+    "summary": "In today's fast-paced business environment, fragmented data leads to missed opportunities and operational delays. Discover how robust database integration, combined with modern tools like messenger bots and interactive executive dashboards, empowers leaders in logistics and management to make swift, data-driven decisions.",
+    "image": "bas_efficiency.png",
+    "file": "2026-12-07-1-en.html",
+    "lang": "en"
   }
 ]
