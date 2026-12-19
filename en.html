@@ -663,11 +663,11 @@
 
     <!-- Contact & Order Estimator Section -->
     <section id="contact" class="contact-section">
-        <div class="container contact-grid">
+        <div class="container contact-grid" style="grid-template-columns: 1fr; max-width: 720px; margin: 0 auto;">
             <div class="contact-info-panel">
                 <span class="section-subtitle">Get in touch</span>
                 <h2>Ready to streamline your workflow?</h2>
-                <p>Send us a request or calculate an approximate development budget for your custom software using the calculator.</p>
+                <p>Contact us in any convenient way — we build custom turnkey solutions from scratch tailored specifically to your business goals.</p>
                 <div class="contact-details">
                     <div class="detail-item">
                         <i class="fa-solid fa-envelope"></i>
@@ -702,60 +702,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="contact-form-panel glass-panel">
-                <form id="leadForm" onsubmit="handleFormSubmit(event)">
-                    <h3>Quick Request & Estimator</h3>
-                    <div class="form-group">
-                        <label for="clientName">Your name</label>
-                        <input type="text" id="clientName" placeholder="Alex" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="clientPhone">Phone / Telegram handle</label>
-                        <input type="text" id="clientPhone" placeholder="+380..." required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Choose solutions to include:</label>
-                        <div class="calc-options-grid">
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcBot" checked onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Telegram / Viber Bot (basic)
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcBotDb" onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Bot with Cloud DB (Google Sheets / SQL)
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcDash" checked onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Analytical Dashboard suite
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcIntegrate" onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Integration with CRM / BAS (BAS ERP/CRM)
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcGps" onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> GPS tracking modules integration
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcFopSaaS" onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Sole Trader Portal (SaaS: from 199 UAH/mo)
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcFopCustom" onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Sole Trader Portal (Custom build: 500 $)
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="cost-estimator">
-                        <span class="est-label">Estimated Development Budget:</span>
-                        <span class="est-value" id="estimatedCost">1 200 $</span>
-                    </div>
-
-                    <button type="submit" class="btn-primary w-full">Submit Request to Telegram <i class="fa-brands fa-telegram"></i></button>
-                </form>
             </div>
         </div>
     </section>

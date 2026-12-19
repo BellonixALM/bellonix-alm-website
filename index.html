@@ -663,11 +663,11 @@
 
     <!-- Contact & Order Estimator Section -->
     <section id="contact" class="contact-section">
-        <div class="container contact-grid">
+        <div class="container contact-grid" style="grid-template-columns: 1fr; max-width: 720px; margin: 0 auto;">
             <div class="contact-info-panel">
                 <span class="section-subtitle">Зв'яжіться з нами</span>
                 <h2>Готові оптимізувати свої процеси?</h2>
-                <p>Залиште заявку або розрахуйте приблизну вартість розробки за допомогою нашого інтерактивного калькулятора.</p>
+                <p>Зв'яжіться з нами будь-яким зручним способом — ми розробляємо індивідуальні рішення з нуля під ключ саме під завдання вашого бізнесу.</p>
                 <div class="contact-details">
                     <div class="detail-item">
                         <i class="fa-solid fa-envelope"></i>
@@ -702,60 +702,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="contact-form-panel glass-panel">
-                <form id="leadForm" onsubmit="handleFormSubmit(event)">
-                    <h3>Швидкий запит та калькулятор</h3>
-                    <div class="form-group">
-                        <label for="clientName">Ваше ім'я</label>
-                        <input type="text" id="clientName" placeholder="Олександр" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="clientPhone">Телефон / Telegram</label>
-                        <input type="text" id="clientPhone" placeholder="+380..." required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Оберіть необхідні рішення:</label>
-                        <div class="calc-options-grid">
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcBot" checked onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Telegram / Viber Бот (базовий)
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcBotDb" onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Бот із хмарною БД (Google Таблиці / SQL)
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcDash" checked onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Дашборд з аналітикою
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcIntegrate" onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Інтеграція з CRM / BAS
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcGps" onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Інтеграція з GPS-трекінгів
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcFopSaaS" onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Кабінет ФОП (Підписка: від 199 грн/міс)
-                            </label>
-                            <label class="calc-checkbox-label">
-                                <input type="checkbox" id="calcFopCustom" onchange="updateEstimatedCost()">
-                                <span class="custom-chk"></span> Кабінет ФОП (Власна система: 500 $)
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="cost-estimator">
-                        <span class="est-label">Орієнтовна вартість розробки:</span>
-                        <span class="est-value" id="estimatedCost">1 200 $</span>
-                    </div>
-
-                    <button type="submit" class="btn-primary w-full">Надіслати заявку по Telegram <i class="fa-brands fa-telegram"></i></button>
-                </form>
             </div>
         </div>
     </section>
