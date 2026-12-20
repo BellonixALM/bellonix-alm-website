@@ -68,7 +68,7 @@ def post_first_comment(post_id, comment_text, access_token):
 
 def publish_to_facebook(article):
     # FB configuration from GitHub Secrets / Env variables
-    page_id = "61591386574434"
+    page_id = "me"
     access_token = os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN")
     
     if not access_token:

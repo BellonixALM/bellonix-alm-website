@@ -9,7 +9,7 @@ import os
 import sys
 import requests
 
-PAGE_ID = "61591386574434"
+PAGE_ID = "1104085349464997"
 
 
 def generate_ai_reply(post_text, comment_text, gemini_key):
