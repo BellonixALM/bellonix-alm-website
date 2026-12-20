@@ -111,9 +111,10 @@ def generate_article_image(topic, api_key, out_path):
         return False
     url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={api_key}"
     prompt = (
-        f"Modern clean corporate tech editorial illustration about: {topic}. "
-        "Sleek dark blue and teal futuristic business automation aesthetic, "
-        "high contrast, minimalist, no text, no watermarks, photorealistic 3D render."
+        f"Ultra-realistic cinematic editorial photography for a tech business article about: {topic}. "
+        "Modern high-tech enterprise office, glass screens with subtle glowing teal and deep navy data visualizations, "
+        "AI workflow automation, sleek corporate aesthetic, shallow depth of field, 8k resolution, "
+        "shot on Sony A7R V 35mm f/1.8, dramatic natural studio lighting, no text, no letters, no watermarks."
     )
     payload = {
         "instances": [{"prompt": prompt}],
