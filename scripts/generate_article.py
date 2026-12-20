@@ -9,7 +9,7 @@
 5. Оновлює `articles/manifest.json`.
 """
 
-import os, sys, random, datetime, json, re
+import os, sys, random, datetime, json, re, base64, requests
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -105,7 +105,37 @@ def get_next_index():
         return 1
     return max(existing_indices) + 1
 
-def save_article(article_data, lang, index):
+def generate_article_image(topic, api_key, out_path):
+    """Generate a thematic 16:9 image using Gemini Imagen 3 and save to out_path."""
+    if not api_key:
+        return False
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={api_key}"
+    prompt = (
+        f"Modern clean corporate tech editorial illustration about: {topic}. "
+        "Sleek dark blue and teal futuristic business automation aesthetic, "
+        "high contrast, minimalist, no text, no watermarks, photorealistic 3D render."
+    )
+    payload = {
+        "instances": [{"prompt": prompt}],
+        "parameters": {"sampleCount": 1, "aspectRatio": "16:9"}
+    }
+    try:
+        resp = requests.post(url, json=payload, timeout=45)
+        if resp.status_code == 200:
+            data = resp.json()
+            preds = data.get("predictions", [])
+            if preds and "bytesBase64Encoded" in preds[0]:
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_bytes(base64.b64decode(preds[0]["bytesBase64Encoded"]))
+                print(f"[info] Generated thematic image: {out_path}")
+                return True
+        print(f"[warning] Imagen API returned {resp.status_code}: {resp.text[:200]}")
+    except Exception as e:
+        print(f"[warning] Image generation failed: {e}")
+    return False
+
+
+def save_article(article_data, lang, index, image_rel="bas_efficiency.png"):
     today = datetime.date.today().isoformat()
     file_path = ARTICLES_DIR / f"{today}-{index}-{lang}.html"
     
@@ -117,6 +147,10 @@ def save_article(article_data, lang, index):
     back_text = "← Назад до головної сторінки" if lang == "ua" else "← Back to home page"
     back_url = "../index.html" if lang == "ua" else "../en.html"
     
+    img_block = ""
+    if image_rel and image_rel.startswith("images/"):
+        img_block = f'<img src="{image_rel}" alt="{title}" style="width:100%; max-height:420px; object-fit:cover; border-radius:12px; margin-bottom:2rem;">\n'
+
     html_content = f"""<!DOCTYPE html>
 <html lang="{html_lang}">
 <head>
@@ -131,8 +165,8 @@ def save_article(article_data, lang, index):
 </head>
 <body>
 <article style="max-width: 800px; margin: 2rem auto; padding: 2rem; color: var(--color-text-white, #e0e0e0);">
-<p style="opacity:0.7; margin-bottom:2rem;">{today}</p>
-{content_html}
+<p style="opacity:0.7; margin-bottom:1.5rem;">{today}</p>
+{img_block}{content_html}
 <a href="{back_url}" style="display:inline-block; margin-top:2rem; color:var(--color-accent); text-decoration:none; font-weight:bold;">{back_text}</a>
 </article>
 
@@ -158,14 +192,14 @@ def save_article(article_data, lang, index):
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(html_content)
     print(f"Article ({lang}) saved to {file_path}")
-    update_manifest(file_path, title, summary, lang)
+    update_manifest(file_path, title, summary, lang, image_rel)
 
-def update_manifest(file_path, title, summary, lang):
+def update_manifest(file_path, title, summary, lang, image_rel="bas_efficiency.png"):
     entry = {
         "title": title,
         "date": datetime.date.today().isoformat(),
         "summary": summary,
-        "image": "bas_efficiency.png",
+        "image": image_rel,
         "file": file_path.name,
         "lang": lang
     }
@@ -198,13 +232,18 @@ def main():
     index = get_next_index()
     
     try:
+        img_rel = f"images/{today}-{index}.png"
+        img_ok = generate_article_image(topic, api_key, ARTICLES_DIR / img_rel)
+        if not img_ok:
+            img_rel = "bas_efficiency.png"
+
         # 1. Генерируємо українську версію
         article_ua = generate_content(topic, "ua", api_key)
-        save_article(article_ua, "ua", index)
+        save_article(article_ua, "ua", index, img_rel)
         
         # 2. Генерируємо англійську версію
         article_en = generate_content(topic, "en", api_key)
-        save_article(article_en, "en", index)
+        save_article(article_en, "en", index, img_rel)
         
     except Exception as e:
         import traceback

@@ -58,13 +58,23 @@ def publish_to_facebook(article):
         f"{hashtag} #BellonixALM"
     )
     
-    # Facebook Graph API endpoint for Page feed posts
-    url = f"https://graph.facebook.com/v19.0/{page_id}/feed"
-    payload = {
-        "message": message,
-        "link": article_url,
-        "access_token": access_token
-    }
+    # Facebook Graph API endpoint: post with photo if available, otherwise feed link
+    image_rel = article.get("image", "")
+    if image_rel and image_rel.startswith("images/"):
+        image_url = f"{base_url}{image_rel}"
+        url = f"https://graph.facebook.com/v19.0/{page_id}/photos"
+        payload = {
+            "url": image_url,
+            "caption": message,
+            "access_token": access_token
+        }
+    else:
+        url = f"https://graph.facebook.com/v19.0/{page_id}/feed"
+        payload = {
+            "message": message,
+            "link": article_url,
+            "access_token": access_token
+        }
     
     try:
         print(f"[info] Posting article to Facebook: '{title}'...")
