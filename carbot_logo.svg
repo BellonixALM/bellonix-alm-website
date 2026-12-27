@@ -1,0 +1,11 @@
+<svg viewBox="0 0 200 200" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="100" fill="#111827"/>
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#F97316" stroke-width="4" opacity="0.45"/>
+  <!-- Bold wrench shifted slightly up for clean clearance -->
+  <g transform="translate(100 84) scale(0.84) translate(-106 -96)">
+    <path d="M126 42 C110 42 98 54 98 70 C98 75 99 79 101 83 L56 128 C51 133 51 141 56 146 C61 151 69 151 74 146 L119 101 C123 103 127 104 132 104 C148 104 160 92 160 76 C160 71 159 66 156 62 L139 79 L123 75 L119 59 L136 44 C133 43 130 42 126 42 Z" fill="#F97316"/>
+    <circle cx="66" cy="136" r="5" fill="#111827"/>
+  </g>
+  <!-- CarBot wordmark centered with generous gap from the orange ring -->
+  <text x="100" y="156" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="24" letter-spacing="0.8" fill="#FFFFFF">Car<tspan fill="#F97316">Bot</tspan></text>
+</svg>
