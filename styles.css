@@ -1112,8 +1112,10 @@ section {
 
 .client-logo-card {
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 10px;
     background: #ffffff !important;
     padding: 22px 35px;
     border-radius: 16px;
