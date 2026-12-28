@@ -377,20 +377,44 @@ document.addEventListener('DOMContentLoaded', () => {
 function initSiteCounter() {
     const viewsEl = document.getElementById('siteViewsCount');
     if (!viewsEl) return;
-    
-    fetch('https://abacus.jasoncameron.dev/hit/bellonixalm.com.ua/total_visits')
-        .then(res => res.json())
+
+    const showCount = (val) => {
+        localStorage.setItem('bellonix_last_views', String(val));
+        viewsEl.textContent = val.toLocaleString();
+    };
+
+    const fallbackLocal = () => {
+        const cached = parseInt(localStorage.getItem('bellonix_last_views') || '450', 10);
+        showCount(cached + 1);
+    };
+
+    fetch('https://abacus.jasoncameron.dev/hit/bellonixalm.com.ua/total_visits', { signal: AbortSignal.timeout(4000) })
+        .then(res => {
+            if (!res.ok) throw new Error('Abacus HTTP ' + res.status);
+            return res.json();
+        })
         .then(data => {
             if (data && typeof data.value !== 'undefined') {
-                // Add baseline visits offset to preserve historical count
-                const totalCount = data.value + 450;
-                viewsEl.textContent = totalCount.toLocaleString();
+                showCount(data.value + 450);
+            } else {
+                throw new Error('Invalid Abacus response');
             }
         })
-        .catch(err => {
-            console.error('Counter API error:', err);
-            const wrapper = document.getElementById('siteViewsWrapper');
-            if (wrapper) wrapper.style.display = 'none';
+        .catch(() => {
+            // Fallback to counterapi.dev if Abacus is down
+            fetch('https://api.counterapi.dev/v1/bellonixalm-com-ua/visits/up', { signal: AbortSignal.timeout(4000) })
+                .then(res => {
+                    if (!res.ok) throw new Error('CounterAPI HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(data => {
+                    if (data && typeof data.count !== 'undefined') {
+                        showCount(data.count + 450);
+                    } else {
+                        fallbackLocal();
+                    }
+                })
+                .catch(fallbackLocal);
         });
 }
 
