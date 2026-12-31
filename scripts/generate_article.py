@@ -160,6 +160,7 @@ def save_article(article_data, lang, index, image_rel="bas_efficiency.png"):
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
+  gtag('config', 'G-3XX855E2F1');
 </script>
 <meta charset="UTF-8">
 <title>{title}</title>
