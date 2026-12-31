@@ -155,6 +155,12 @@ def save_article(article_data, lang, index, image_rel="bas_efficiency.png"):
     html_content = f"""<!DOCTYPE html>
 <html lang="{html_lang}">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KLCGTSSH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
 <meta charset="UTF-8">
 <title>{title}</title>
 <meta name="description" content="{summary}">
